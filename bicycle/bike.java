@@ -1,4 +1,4 @@
-public class bike {
+public class bike implements comparable<bike> {
     private static Integer _id = -1; // static variable to keep track of the last assigned id
     public int id;
     public String brand;
@@ -64,6 +64,11 @@ public class bike {
         } else {
             return 0;
         }
+    }
+
+    @Override
+    public int compareTo(bike other) {
+        return Integer.compare(this.id, other.id);
     }
 
     public String toString() {

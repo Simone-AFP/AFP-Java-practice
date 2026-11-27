@@ -43,10 +43,10 @@ public class muscolarBike extends bike {
     }
 
     public String toString() {
-        return "Muscolar bike data:/n- id " + super.id + "/n- marca "+ super.brand + 
+        return "muscolarBike data:/n- id " + super.id + "/n- marca "+ super.brand + 
         "/n- tipo " + super.type + "/n- anno " + super.year + "/n- taglia "
         + super.size + "/n- numero noleggi " + super.rentNum + 
-        "/n- numero rapporti anteriori " + nFrontGear + "/n- numero rapporti posteriori " 
-        + nBackGear;
+        "/n- numero rapporti anteriori " + nFrontGear +
+        "/n- numero rapporti posteriori " + nBackGear;
     }
 }

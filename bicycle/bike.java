@@ -7,11 +7,11 @@ public class bike {
     public int size;
     public int rentNum;
 
-    bike() {
+    public bike() {
         this.id = ++_id;
     }
     @Oveload 
-    bike(String brand, String type, int year, int size, int rentNum) {
+    public bike(String brand, String type, int year, int size, int rentNum) {
         this.id = ++_id;
         this.brand = brand;
         this.type = type;
@@ -67,6 +67,8 @@ public class bike {
     }
 
     public String toString() {
-        return "Bike data:/n- id " + id + "/n- marca "+ brand + "/n ";
+        return "Bike data:/n- id " + id + "/n- marca "+ brand + 
+        "/n- tipo " + type + "/n- anno " + year + "/n- taglia "
+         + size + "/n- numero noleggi " + rentNum;
     }
 }

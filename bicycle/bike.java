@@ -1,4 +1,6 @@
-public class bike implements comparable<bike> {
+import java.util.Objects;
+
+public class bike implements Comparable<bike>, Cloneable {
     private static Integer _id = -1; // static variable to keep track of the last assigned id
     public int id;
     public String brand;
@@ -10,7 +12,6 @@ public class bike implements comparable<bike> {
     public bike() {
         this.id = ++_id;
     }
-    @Oveload 
     public bike(String brand, String type, int year, int size, int rentNum) {
         this.id = ++_id;
         this.brand = brand;
@@ -71,9 +72,34 @@ public class bike implements comparable<bike> {
         return Integer.compare(this.id, other.id);
     }
 
+    @Override
+    public boolean equals(Object obj) {
+
+        if (this == obj) {
+            return true;
+        }
+
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+
+        bike other = (bike) obj;
+
+        return year == other.year &&
+               size == other.size &&
+               rentNum == other.rentNum &&
+               Objects.equals(brand, other.brand) &&
+               Objects.equals(type, other.type);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(brand, type, year, size, rentNum);
+    }
+
     public String toString() {
-        return "Bike data:/n- id " + id + "/n- marca "+ brand + 
-        "/n- tipo " + type + "/n- anno " + year + "/n- taglia "
-         + size + "/n- numero noleggi " + rentNum;
+        return "Bike data:\n- id " + id + "\n- marca "+ brand + 
+        "\n- tipo " + type + "\n- anno " + year + "\n- taglia "
+         + size + "\n- numero noleggi " + rentNum;
     }
 }

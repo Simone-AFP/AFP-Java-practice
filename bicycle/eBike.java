@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class eBike extends bike {
     public String engineBrand;
     public int enginePower;
@@ -6,7 +8,6 @@ public class eBike extends bike {
     public eBike() {
         super();
     }
-    @Overload
     public eBike(String brand, String type, int year, int size, 
         int rentNum, String engineBrand, int enginePower, int batteryPower) {
             super(brand, type, year, size, rentNum);
@@ -43,11 +44,33 @@ public class eBike extends bike {
         }
     }
 
+    @Override
+    public boolean equals(Object obj) {
+
+        if (!super.equals(obj)) {
+            return false;
+        }
+
+        eBike other = (eBike) obj;
+
+        return enginePower == other.enginePower &&
+               batteryPower == other.batteryPower &&
+               Objects.equals(engineBrand, other.engineBrand);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(),
+                            engineBrand,
+                            enginePower,
+                            batteryPower);
+    }
+
     public String toString() {
-        return "eBike data:/n- id " + super.id + "/n- marca "+ super.brand + 
-        "/n- tipo " + super.type + "/n- anno " + super.year + "/n- taglia "
-        + super.size + "/n- numero noleggi " + super.rentNum + 
-        "/n- marca motore " + engineBrand + "/n- potenza motore " 
-        + enginePower + " W /n- potenza batteria " + batteryPower + " Wh";
+        return "eBike data:\n- id " + super.id + "\n- marca "+ super.brand + 
+        "\n- tipo " + super.type + "\n- anno " + super.year + "\n- taglia "
+        + super.size + "\n- numero noleggi " + super.rentNum + 
+        "\n- marca motore " + engineBrand + "\n- potenza motore " 
+        + enginePower + " W \n- potenza batteria " + batteryPower + " Wh";
     }
 }

@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class muscolarBike extends bike {
     public int nFrontGear;
     public int nBackGear;
@@ -5,7 +7,6 @@ public class muscolarBike extends bike {
     public muscolarBike() {
         super();
     }
-    @Overload
     public muscolarBike(String brand, String type, int year, 
         int size, int rentNum, int nFrontGear, int nBackGear) {
             super(brand, type, year, size, rentNum);
@@ -14,17 +15,17 @@ public class muscolarBike extends bike {
             this.nBackGear = checkBackGear(nBackGear);
     }
 
-    public void setFrontGear(int nfrontGear) {
+    public void setFrontGear(int nFrontGear) {
         this.nFrontGear = checkFrontGear(nFrontGear);
     }
-    public void setBackGear(int nbackGear) {
+    public void setBackGear(int nBackGear) {
         this.nBackGear = checkBackGear(nBackGear);
     }
     public int getFrontGear() {
-        return nfrontGear;
+        return nFrontGear;
     }
     public int getBackGear() {
-        return nbackGear;
+        return nBackGear;
     }
 
     private int checkFrontGear (int fGear) {
@@ -42,11 +43,32 @@ public class muscolarBike extends bike {
         }
     }
 
+     @Override
+    public boolean equals(Object obj) {
+
+        if (!super.equals(obj)) {
+            return false;
+        }
+
+        muscolarBike other = (muscolarBike) obj;
+
+        return nFrontGear == other.nFrontGear &&
+               nBackGear == other.nBackGear;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(),
+                            nFrontGear,
+                            nBackGear);
+    }
+
+
     public String toString() {
-        return "muscolarBike data:/n- id " + super.id + "/n- marca "+ super.brand + 
-        "/n- tipo " + super.type + "/n- anno " + super.year + "/n- taglia "
-        + super.size + "/n- numero noleggi " + super.rentNum + 
-        "/n- numero rapporti anteriori " + nFrontGear +
-        "/n- numero rapporti posteriori " + nBackGear;
+        return "muscolarBike data:\n- id " + super.id + "\n- marca "+ super.brand + 
+        "\n- tipo " + super.type + "\n- anno " + super.year + "\n- taglia "
+        + super.size + "\n- numero noleggi " + super.rentNum + 
+        "\n- numero rapporti anteriori " + nFrontGear +
+        "\n- numero rapporti posteriori " + nBackGear;
     }
 }

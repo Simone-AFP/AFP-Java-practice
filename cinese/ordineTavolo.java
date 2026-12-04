@@ -4,7 +4,7 @@ public class ordineTavolo extends ordine {
     private int tableNumber;
 
     public ordineTavolo() {
-
+        super();
     }
     public ordineTavolo(int id, int tableNumber, int priority) {
         super(id, null, priority);

@@ -1,6 +1,7 @@
 package cinese;
 
 import java.util.ArrayList;
+import cinese.pietanza;
 
 public class ordine implements Comparable<ordine>, Cloneable {
     private int id;

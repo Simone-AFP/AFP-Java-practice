@@ -38,24 +38,27 @@ public class hardwareRepair extends repairTicket {
     public void setWarranty(boolean warranty) {
         this.warranty = warranty;
     }
+    public String getPart() {
+        return this.part;
+    }
+    public double getPartCost() {
+        return this.partCost;
+    }
+    public boolean getWarranty() {
+        return this.warranty;
+    }
 
     // getCost method
     public double getCost() {
         double cost = 0;
         cost += super.getCost();
-        cost += partCost;
+        cost += this.partCost;
         return cost;
     }
 
     // CompareTo method only using id
     public int compareTo(hardwareRepair other) {
-        if (super.getId() < other.getId()) {
-            return -1;
-        } else if (super.getId() > other.getId()) {
-            return 1;
-        } else {
-            return 0;
-        }
+        return Integer.compare(super.getId(), other.getId());
     }
 
     // Equals and hashCode methods using only id

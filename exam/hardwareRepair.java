@@ -1,0 +1,78 @@
+package exam;
+
+public class hardwareRepair extends repairTicket {
+    private String part;
+    private double partCost;
+    private boolean warranty;
+
+    // Costructors with and without parameters
+    public hardwareRepair() {
+        super();
+        this.part = "n/a";
+        this.partCost = 0;
+        this.warranty = true;
+    }
+    public hardwareRepair(String customer, String device, int priority, double hours,
+        String technician, double hourlyRate, String part, double partCost, boolean warranty) 
+    {
+        super(customer, device, priority, hours, technician, hourlyRate);
+        this.part = part;
+        this.partCost = checkPartCost(partCost);
+        this.warranty = warranty;
+    }
+
+    private double checkPartCost(double partCost) {
+        if (partCost > 0) {
+            return partCost;
+        }
+        return 0;
+    }
+
+    // Setter and getter methods
+    public void setPart(String part) {
+        this.part = part;
+    }
+    public void setPartCost(double partCost) {
+        this.partCost = checkPartCost(partCost);
+    }
+    public void setWarranty(boolean warranty) {
+        this.warranty = warranty;
+    }
+
+    // getCost method
+    public double getCost() {
+        double cost = 0;
+        cost += super.getCost();
+        cost += partCost;
+        return cost;
+    }
+
+    // CompareTo method only using id
+    public int compareTo(hardwareRepair other) {
+        if (super.getId() < other.getId()) {
+            return -1;
+        } else if (super.getId() > other.getId()) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+
+    // Equals and hashCode methods using only id
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        hardwareRepair other = (hardwareRepair) obj;
+        return super.getId() == other.getId();
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(super.getId());
+    }
+}

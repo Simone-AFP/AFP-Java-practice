@@ -36,7 +36,7 @@ public class repairTicket implements Comparable<repairTicket>, Cloneable {
     }
 
     private int checkPriority(int priority) {
-        if (priority > 0) {
+        if (priority >= 0 && priority <= 10) {
             return priority;
         }
         return 0;
@@ -72,6 +72,9 @@ public class repairTicket implements Comparable<repairTicket>, Cloneable {
     }
     public void setHourlyRate(double hourlyRate) {
         this.hourlyRate = checkHourlyRate(hourlyRate);
+    }
+    public int getId() {
+        return this.id;
     }
     public String getCustomer() {
         return this.customer;

@@ -123,4 +123,18 @@ public class repairTicket implements Comparable<repairTicket>, Cloneable {
     public int hashCode() {
         return Objects.hash(id);
     }
+
+    // toString method using concatenation
+    @Override
+    public String toString() {
+        return "RepairTicket: \n- ID: "
+            + this.id + "\n- Customer: " 
+            + this.customer + "\n- Device: " 
+            + this.device + "\n- Priority: " 
+            + this.priority + "\n- Hours: " 
+            + this.hours + "\n- Technician: " 
+            + this.technician + "\n- Hourly Rate: " 
+            + this.hourlyRate + "\n- Cost: " + this.getCost()
+            + "\n";
+    }
 }

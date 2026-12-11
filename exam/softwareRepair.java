@@ -78,4 +78,21 @@ public class softwareRepair extends repairTicket {
     public int hashCode() {
         return Integer.hashCode(super.getId());
     }
+
+    // toString method using concatenation
+    @Override
+    public String toString() {
+        return "SoftwareRepair: \n- ID: "
+            + super.getId() + "\n- Customer: " 
+            + super.getCustomer() + "\n- Device: " 
+            + super.getDevice() + "\n- Priority: " 
+            + super.getPriority() + "\n- Hours: " 
+            + super.getHours() + "\n- Technician: " 
+            + super.getTechnician() + "\n- Hourly Rate: " 
+            + super.getHourlyRate() + "\n- Operating System: " 
+            + this.operatingSystem + "\n- Data Recovery: " 
+            + this.dataRecovery + "\n- Recovery Fee: " 
+            + this.recoveryFee + "\n- Cost: " + this.getCost()
+            + "\n";
+    }
 }
